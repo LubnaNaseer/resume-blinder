@@ -5,10 +5,14 @@ import { db, auth } from "../firebase";
 import { doc, setDoc } from "firebase/firestore";
 import Swal from "sweetalert2";
 
+
+
 export default function Editor() {
   const location = useLocation();
   const defaultTemplate = { img: "https://via.placeholder.com/600x800" };
   const selectedTemplate = location.state?.template || defaultTemplate;
+  
+
 
   const [data, setData] = useState({
     name: "",
@@ -228,10 +232,23 @@ const downloadResume = () => {
             className="h-270 object-cover opacity-40"
           />
         )}
+        {/* Overlay text */}
+  <div className="absolute top-0 left-0 w-full h-full p-19 s text-white space-y-8 ">
+    {data.name && <h1 className="text-xl font-bold">{data.name}</h1>}
+    {data.email && <p>📧 {data.email}</p>}
+    {data.mobile && <p>📞 {data.mobile}</p>}
+    {data.profile && <p className="mt-2">{data.profile}</p>}
+    {data.education && <p className="mt-2">{data.education}</p>}
+    {data.skills && <p className="mt-2">{data.skills}</p>}
+    {data.experience && <p className="mt-2">{data.experience}</p>}
+    {data.certificate && <p className="mt-2">{data.certificate}</p>}
+    {data.custom && <p className="mt-2">{data.custom}</p>}
+  </div>
+</div>
       </div>
 
     </div>
-  </div>
+  
 );
 
 
